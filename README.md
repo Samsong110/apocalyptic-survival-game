@@ -1,4 +1,12 @@
-# 长夜 · 末日求生 (Long Night)
+# Long Night — 长夜 · 末日求生
+
+Top-down apocalypse survival game built with Godot 4.7. Scavenge and build walls by day, hold the line at night; a flashlight is your only light and bullets your only life. Zero art assets — characters and scenery are procedurally modelled in code.
+
+**Tech stack:** Godot 4.7, GDScript
+
+**Quick start:** Open `godot_demo/` in Godot 4.7 and press F5.
+
+---
 
 俯视角末日求生游戏，Godot 4.7 工程。白天出去捡料砌墙，晚上守着墙熬到天亮——手电是唯一的光，子弹是唯一的命。
 
