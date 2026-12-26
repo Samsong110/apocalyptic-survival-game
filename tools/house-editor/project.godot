@@ -1,0 +1,27 @@
+; 房子编辑器 · 长夜  —  Godot 4.7
+;
+; 一个独立的小工程，跟 godot_demo（游戏本体）分开。
+; 打开这个目录按 F5 就是编辑器；盖好的房子导出 JSON，
+; 覆盖 godot_demo\custom_houses.json 就能进游戏。
+;
+; 技术栈跟游戏本体一致：Godot 4.7 + GL Compatibility，零美术资源。
+
+config_version=5
+
+[application]
+
+config/name="房子编辑器 · 长夜"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1440
+window/size/viewport_height=860
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2

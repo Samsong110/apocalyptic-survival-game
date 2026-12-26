@@ -1,0 +1,598 @@
+{
+ "_说明": "全部可调数值都在这里。sim.gd 不写死任何平衡性数字，改这个文件即可，不用碰代码。",
+ "map": {
+  "w": 80,
+  "h": 60,
+  "cell": 1,
+  "wall_h": 2.6,
+  "house_h": 1.8
+ },
+ "village": {
+  "houses": 11,
+  "lane_width": 2,
+  "lane_extra": 4,
+  "fields": 6,
+  "field_size": [
+   9,
+   6
+  ],
+  "clutter": 150,
+  "border": 2,
+  "props": 16,
+  "groves": 15,
+  "scrap_piles": 32,
+  "house_w": [
+   9,
+   12
+  ],
+  "house_h": [
+   7,
+   9
+  ],
+  "main_w": 13,
+  "main_h": 11,
+  "house_gap": 5,
+  "yard_pad": 2
+ },
+ "ground": {
+  "grass": "#39422c",
+  "grass2": "#414a31",
+  "path": "#54432e",
+  "yard": "#4a3b2a",
+  "field": "#3d3020",
+  "furrow": "#5e4a2c",
+  "floor": "#4e3d28",
+  "floor2": "#443526"
+ },
+ "obs": {
+  "building": "#8a6d4e",
+  "roof": "#4a3628",
+  "fence": "#6b543a",
+  "tree": "#3a4b2e",
+  "tree2": "#485c39",
+  "hay": "#9a8248",
+  "scrap": "#6a5142",
+  "roof_home": "#6b4a30",
+  "window": "#7d94a3"
+ },
+ "player": {
+  "speed": 5.4,
+  "radius": 0.3,
+  "hp": 100,
+  "hp_max": 100,
+  "dash_speed": 11.5,
+  "dash_time": 0.16,
+  "dash_cd": 0.55,
+  "stamina": 100,
+  "stamina_cost": 32,
+  "stamina_regen": 26,
+  "stamina_delay": 0.45
+ },
+ "weapons": [
+  {
+   "id": "blade",
+   "name": "长刀",
+   "kind": "melee",
+   "dmg": 46,
+   "range": 2.9,
+   "arc": 72,
+   "fire_cd": 0.34,
+   "knock": 4.6,
+   "head_mult": 1.0,
+   "unlock_day": 0,
+   "line": "够得着，就不用贴那么近。退着砍。"
+  },
+  {
+   "id": "pipe",
+   "name": "钢管",
+   "kind": "melee",
+   "dmg": 64,
+   "range": 4.0,
+   "arc": 54,
+   "fire_cd": 0.56,
+   "knock": 8.0,
+   "head_mult": 1.4,
+   "unlock_day": 2,
+   "line": "更远，更狠。代价是抡得慢，扇面还窄了一半。"
+  },
+  {
+   "id": "pistol",
+   "name": "手枪",
+   "kind": "ranged",
+   "mag": 12,
+   "mag_max": 12,
+   "reserve": 30,
+   "reserve_max": 180,
+   "fire_cd": 0.155,
+   "reload": 1.25,
+   "dmg": 26,
+   "head_mult": 2.5,
+   "range": 40,
+   "spread_min": 0.015,
+   "spread_max": 0.075,
+   "spread_step": 0.011,
+   "spread_decay": 0.055,
+   "knock": 2.6,
+   "noise": 22.0,
+   "muzzle": 0.62,
+   "unlock_day": 3,
+   "line": "第一把有子弹的东西。省着点用。"
+  },
+  {
+   "id": "shotgun",
+   "name": "霰弹枪",
+   "kind": "ranged",
+   "mag": 5,
+   "mag_max": 5,
+   "reserve": 20,
+   "reserve_max": 90,
+   "fire_cd": 0.62,
+   "reload": 2.1,
+   "dmg": 17,
+   "pellets": 6,
+   "head_mult": 1.8,
+   "range": 17,
+   "spread_min": 0.05,
+   "spread_max": 0.105,
+   "spread_step": 0.0,
+   "spread_decay": 0.04,
+   "knock": 10.0,
+   "noise": 26.0,
+   "muzzle": 0.72,
+   "unlock_day": 4,
+   "line": "一枪一个。前提是你贴得够近。"
+  }
+ ],
+ "zombie": {
+  "windup": 0.44,
+  "alert_time": 2.8,
+  "hurt_range": 0.85,
+  "body_dmg_cut": {
+   "brute": 0.7
+  },
+  "building_dmg": 14.0,
+  "building_atk_cd": 0.8
+ },
+ "zombies": [
+  {
+   "id": "walker",
+   "name": "游荡者",
+   "hp": 100,
+   "speed": 2.15,
+   "radius": 0.34,
+   "scale": 1.0,
+   "dmg": 9,
+   "atk_cd": 1.15,
+   "see": 14.0,
+   "col": "#5c6b4a",
+   "from_night": 1,
+   "weight": 1.0,
+   "ramp": 0.0
+  },
+  {
+   "id": "runner",
+   "name": "奔行者",
+   "hp": 58,
+   "speed": 4.15,
+   "radius": 0.28,
+   "scale": 0.92,
+   "dmg": 7,
+   "atk_cd": 0.85,
+   "see": 17.0,
+   "col": "#7a6a3c",
+   "from_night": 3,
+   "weight": 0.0,
+   "ramp": 0.06
+  },
+  {
+   "id": "brute",
+   "name": "壮尸",
+   "hp": 340,
+   "speed": 1.75,
+   "radius": 0.52,
+   "scale": 1.45,
+   "dmg": 22,
+   "atk_cd": 1.5,
+   "see": 12.0,
+   "col": "#4b4438",
+   "from_night": 6,
+   "weight": 0.0,
+   "ramp": 0.028
+  }
+ ],
+ "cycle": {
+  "_说明": "昼夜。白天捡料建造，夜里扛尸潮。night_enabled=false 时白天不会结束（开发白天的沙盒模式）。",
+  "night_enabled": false,
+  "day_len": 150.0,
+  "dusk_len": 22.0,
+  "night_len": 100.0,
+  "dawn_len": 8.0,
+  "night_spawn_gap": 2.4,
+  "night_spawn_gap_min": 0.85,
+  "night_alive_cap": 26,
+  "night_speed_mult": 1.12,
+  "night_hp_mult": 1.0,
+  "night_dmg_mult": 1.0,
+  "resource_nodes": 14,
+  "resource_refresh": 35.0,
+  "resource_pickup_range": 1.15,
+  "resource_amount": [
+   1,
+   2
+  ],
+  "resource_wood_chance": 0.6,
+  "resource_min_camp_dist": 5.0
+ },
+ "build": {
+  "_说明": "营地工事。cat = 功能分类（生存/防御/攻击），place = 能建在哪儿（in=室内 out=室外）。radius 是营地圈半径，keep_clear 是中心留空，build_radius 是施工时人得待多近。carry 是随身能带多少料 —— 建储物架能加。 parts 是零件 —— 只在搜别的屋子时找得到，是高级工事的门槛。 gather 是三个采集动作（伐木/拆废料/搜屋），不扣料，改为出货。 radius 调到 999 就是不限制建造范围 —— 房子有 100 平，4.5 格的圈根本圈不住屋子。",
+  "radius": 999.0,
+  "keep_clear": 0.0,
+  "build_radius": 3.2,
+  "start_wood": 3,
+  "start_scrap": 0,
+  "items": [
+   {
+    "id": "brazier",
+    "name": "火盆",
+    "cat": "生存",
+    "place": "out",
+    "wood": 2,
+    "scrap": 2,
+    "hp": 90,
+    "blocks_sight": false,
+    "light": 8.5,
+    "build_time": 7.0,
+    "line": "唯一的第二种光。营地亮了，你连门朝哪边开都不知道。"
+   },
+   {
+    "id": "shelf",
+    "name": "储物架",
+    "cat": "生存",
+    "place": "in",
+    "wood": 3,
+    "scrap": 0,
+    "hp": 120,
+    "blocks_sight": false,
+    "light": 0.0,
+    "cap_wood": 8,
+    "cap_scrap": 6,
+    "build_time": 8.0,
+    "line": "屋里囤得住东西。带不下的料得先有架子才拿得动。",
+    "cap_parts": 3
+   },
+   {
+    "id": "spike",
+    "name": "尖桩",
+    "cat": "防御",
+    "place": "out",
+    "wood": 2,
+    "scrap": 0,
+    "hp": 130,
+    "blocks_sight": false,
+    "light": 0.0,
+    "build_time": 4.0,
+    "line": "削尖的木头。丧尸撞上去会流血，但撞几次就断了。"
+   },
+   {
+    "id": "barricade",
+    "name": "路障",
+    "cat": "防御",
+    "place": "out",
+    "wood": 3,
+    "scrap": 2,
+    "hp": 280,
+    "blocks_sight": true,
+    "light": 0.0,
+    "build_time": 9.0,
+    "line": "一堵土墙加破布。也挡视线 —— 代价是你也看不见外面了。"
+   },
+   {
+    "id": "doorbar",
+    "name": "门闩",
+    "cat": "防御",
+    "place": "in",
+    "wood": 2,
+    "scrap": 1,
+    "hp": 200,
+    "blocks_sight": true,
+    "light": 0.0,
+    "build_time": 6.0,
+    "line": "只能闩在门框上。闩上，丧尸进不来 —— 你也出不去了。"
+   },
+   {
+    "id": "trap",
+    "name": "陷坑",
+    "cat": "攻击",
+    "place": "out",
+    "wood": 2,
+    "scrap": 3,
+    "hp": 0,
+    "blocks_sight": false,
+    "light": 0.0,
+    "dmg": 46,
+    "cd": 7.0,
+    "radius": 0.85,
+    "build_time": 6.0,
+    "line": "埋在路边的木片和铁片。踩上去就重伤，一次只扎一只。"
+   },
+   {
+    "id": "ballista",
+    "name": "弩台",
+    "cat": "攻击",
+    "place": "in",
+    "wood": 4,
+    "scrap": 4,
+    "hp": 150,
+    "blocks_sight": false,
+    "light": 0.0,
+    "dmg": 38,
+    "cd": 2.2,
+    "range": 7.0,
+    "arc": 1.3,
+    "scrap_per_shot": 1,
+    "build_time": 11.0,
+    "line": "自己会射。但每发要用掉一份废铁 —— 铁既是建材，也是它的箭。"
+   },
+   {
+    "id": "bedroll",
+    "name": "草铺",
+    "cat": "生存",
+    "place": "in",
+    "wood": 2,
+    "scrap": 1,
+    "parts": 0,
+    "hp": 60,
+    "blocks_sight": false,
+    "light": 0.0,
+    "stamina_mult": 2.0,
+    "build_time": 5.0,
+    "line": "一把干草铺在地上。站上去喘气快一倍 —— 末日里能歇着是奢侈。"
+   },
+   {
+    "id": "toolbox",
+    "name": "工具箱",
+    "cat": "生存",
+    "place": "in",
+    "wood": 3,
+    "scrap": 2,
+    "parts": 1,
+    "hp": 80,
+    "blocks_sight": false,
+    "light": 0.0,
+    "loot_mult": 2.0,
+    "build_time": 9.0,
+    "line": "屋里有它，搜屋能多翻出一份零件。工具值钱，零件更值钱。"
+   },
+   {
+    "id": "irongate",
+    "name": "铁闸门",
+    "cat": "防御",
+    "place": "in",
+    "wood": 3,
+    "scrap": 3,
+    "parts": 2,
+    "hp": 620,
+    "blocks_sight": true,
+    "light": 0.0,
+    "build_time": 12.0,
+    "line": "整块铁皮顶在门框上。门闩扛不住壮尸，它扛得住。"
+   },
+   {
+    "id": "firemine",
+    "name": "火雷",
+    "cat": "攻击",
+    "place": "out",
+    "wood": 0,
+    "scrap": 3,
+    "parts": 1,
+    "hp": 0,
+    "blocks_sight": false,
+    "light": 0.0,
+    "dmg": 38,
+    "cd": 9.0,
+    "radius": 1.7,
+    "build_time": 9.0,
+    "line": "陷坑的升级：一炸一片。埋在丧尸走的那条道上。"
+   }
+  ],
+  "refund": 0.5,
+  "carry": {
+   "wood": 18,
+   "scrap": 12,
+   "parts": 8
+  },
+  "start_parts": 0,
+  "gather": [
+   {
+    "id": "chop",
+    "name": "伐木",
+    "target": "tree",
+    "yield_kind": "wood",
+    "yield_amount": 5,
+    "time": 6.0,
+    "line": "砍倒一棵树。五份木头 —— 地上一个料堆才给一两份。"
+   },
+   {
+    "id": "salvage",
+    "name": "拆废料",
+    "target": "scrap",
+    "yield_kind": "scrap",
+    "yield_amount": 3,
+    "time": 5.0,
+    "line": "把村里那堆锈铁拆开。三份废铁，拆完就没了。"
+   },
+   {
+    "id": "loot",
+    "name": "搜屋",
+    "target": "house",
+    "yield_kind": "parts",
+    "yield_amount": 1,
+    "time": 8.0,
+    "line": "进屋翻箱倒柜。零件只有这儿有 —— 高级工事全靠它。"
+   }
+  ]
+ },
+ "waves": {
+  "min_spawn_dist": 13.0,
+  "supplies": 2,
+  "med_chance_low": 0.72,
+  "med_heal": 35,
+  "ammo_give": 24
+ },
+ "sky": {
+  "_说明": "四个时段的画面基调。main.gd 按相位插值。shadow 是阴影浓度：1 = 全黑阴影，0.5 = 半透明。",
+  "day": {
+   "ambient": 1.8,
+   "ambient_col": "#9fb0c0",
+   "sun": 1.3,
+   "sun_col": "#fff6e4",
+   "sun_pitch": -58.0,
+   "sun_yaw": 34.0,
+   "shadow": 0.45,
+   "fog": 0.0045,
+   "fog_col": "#b3c0c8",
+   "bg": "#b3c0c8"
+  },
+  "dusk": {
+   "ambient": 0.85,
+   "ambient_col": "#8a5f38",
+   "sun": 0.85,
+   "sun_col": "#ff9a44",
+   "sun_pitch": -14.0,
+   "sun_yaw": 62.0,
+   "shadow": 0.7,
+   "fog": 0.01,
+   "fog_col": "#56381f",
+   "bg": "#56381f"
+  },
+  "night": {
+   "ambient": 0.5,
+   "ambient_col": "#41527e",
+   "sun": 0.3,
+   "sun_col": "#8098d6",
+   "sun_pitch": -44.0,
+   "sun_yaw": 128.0,
+   "shadow": 0.85,
+   "fog": 0.017,
+   "fog_col": "#131a28",
+   "bg": "#131a28"
+  },
+  "dawn": {
+   "ambient": 1.0,
+   "ambient_col": "#7a7280",
+   "sun": 0.8,
+   "sun_col": "#ffc890",
+   "sun_pitch": -8.0,
+   "sun_yaw": 100.0,
+   "shadow": 0.6,
+   "fog": 0.008,
+   "fog_col": "#3a3d48",
+   "bg": "#3a3d48"
+  }
+ },
+ "camera": {
+  "pitch": 1.22,
+  "dist": 17.5,
+  "fov": 50,
+  "yaw_key": 1.9,
+  "zoom_min": 0.62,
+  "zoom_max": 2.1,
+  "follow": 9.0,
+  "lead": 1.1,
+  "shake_decay": 3.2
+ },
+ "light": {
+  "_说明": "手电参数。环境光、雾、太阳全在 sky 块，按昼夜插值。",
+  "ambient": 0.3,
+  "torch_range": 22.0,
+  "torch_angle": 33.0,
+  "torch_energy": 15.0,
+  "torch_atten": 0.9
+ },
+ "sound": {
+  "shot": {
+   "dur": 0.17,
+   "decay": 16.0,
+   "vol": 0.55,
+   "mix": 12
+  },
+  "swing": {
+   "dur": 0.14,
+   "decay": 26.0,
+   "vol": 0.32,
+   "mix": 14
+  },
+  "thud": {
+   "dur": 0.12,
+   "decay": 30.0,
+   "vol": 0.46,
+   "mix": 11
+  },
+  "hit": {
+   "dur": 0.07,
+   "decay": 42.0,
+   "vol": 0.42,
+   "mix": 11
+  },
+  "kill": {
+   "dur": 0.2,
+   "decay": 14.0,
+   "vol": 0.45,
+   "mix": 10
+  },
+  "hurt": {
+   "dur": 0.26,
+   "decay": 9.0,
+   "vol": 0.6,
+   "mix": 10
+  },
+  "reload": {
+   "dur": 0.05,
+   "decay": 60.0,
+   "vol": 0.35,
+   "mix": 12
+  },
+  "empty": {
+   "dur": 0.05,
+   "decay": 70.0,
+   "vol": 0.3,
+   "mix": 13
+  },
+  "wave": {
+   "dur": 0.6,
+   "decay": 4.0,
+   "vol": 0.45,
+   "mix": 9
+  },
+  "build": {
+   "dur": 0.22,
+   "decay": 11.0,
+   "vol": 0.5,
+   "mix": 11
+  },
+  "bhit": {
+   "dur": 0.11,
+   "decay": 34.0,
+   "vol": 0.4,
+   "mix": 13
+  },
+  "burn": {
+   "dur": 0.55,
+   "decay": 4.5,
+   "vol": 0.42,
+   "mix": 9
+  }
+ },
+ "fx": {
+  "blood_max": 140,
+  "part_max": 150,
+  "tracer_max": 10,
+  "tracer_life": 0.055,
+  "corpse_life": 26.0,
+  "ammo_drop": 0.12
+ },
+ "save": {
+  "path": "user://changye.cfg",
+  "section": "record"
+ }
+}

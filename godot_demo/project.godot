@@ -1,0 +1,32 @@
+; 长夜 · 末日求生  —  Godot 4.7
+;
+; 用法：双击「启动.bat」，或用 Godot 打开这个目录按 F5。
+;
+;   WASD / 方向键 = 移动          鼠标 = 瞄准
+;   左键 = 开枪                    R = 换弹
+;   Shift = 冲刺                   滚轮 = 缩放
+;   Q / E = 转视角                P = 暂停      M = 静音
+;
+; 技术栈和 261007_青石镇\godot_demo 一致：Godot 4.7 + GL Compatibility，
+; 零美术资源，人物/场景全部程序化建模，调参在 data/tune.json。
+; 规矩也一致：sim.gd 是纯模拟（不碰任何节点），main.gd 只负责画。
+
+config_version=5
+
+[application]
+
+config/name="长夜 · 末日求生"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+anti_aliasing/quality/msaa_3d=2
